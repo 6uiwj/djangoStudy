@@ -1,7 +1,7 @@
 {% if question_list %} {# template tag #} {# execute if 'question_list' exists #}
     <ul>
     {% for question in question_list %} {# loop question_list #}
-        <li><a href="/pybo/{{ question.id }}/">{{ question.subject }}</a></li>
+        <li><a href="{% url 'detail' question.id %}">{{ question.subject }}</a></li>
     {% endfor %} {# if you use a for loop, you must close it with the 'endfor' tag #}
 
     </ul>
@@ -27,4 +27,15 @@ forloop attribute
 object
 - {{object}}
 - {{ object.attribute}} : if it contains attribute, use dot(.) characters 
+{% endcomment %}
+
+{% comment %}
+    Parameter Passing
+
+    When there is only one parameter to pass 
+    {% url 'detail' question.id %}
+    {% url 'detail' question_id=question.id %}
+
+    If you need to use two or more parameters, simply append them after the space character.
+    {% url 'detail' question_id=question.id page=2 %}
 {% endcomment %}
