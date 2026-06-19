@@ -1,0 +1,23 @@
+{% if question_list %} {# template tag #} {# execute if 'question_list' exists #}
+    <ul>
+    {% for question in question_list %} {# loop question_list #}
+        <li><a href="/pybo/{{ question.id }}/">{{ question.subject }}</a></li>
+    {% endfor %} {# if you use a for loop, you must close it with the 'endfor' tag #}
+
+    </ul>
+{% else %}
+    <p>질문이 없습니다.</p>
+{% endif %}
+
+
+{% comment %}
+forloop attribute
+- forloop.counter : Display the order within the loop starting from 1
+- forloop.counter0 : Display the order within the loop starting from 0
+- forloop.first : True, if it is the first step of the loop
+- forloop.last : True, if it is the last step of the loop
+
+object
+- {{object}}
+- {{ object.attribute}} : if it contains attribute, use dot(.) characters 
+{% endcomment %}
