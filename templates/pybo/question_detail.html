@@ -1,3 +1,6 @@
+{% load static %} {# This tag is needed when using static files #}
+<link rel="stylesheet" type = "text/css" href="{% static 'style.css' %}">
+
 <h1>{{ question.subject }}</h1>
 <div>
     {{ question.content}}
