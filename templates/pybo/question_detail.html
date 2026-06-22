@@ -2,3 +2,23 @@
 <div>
     {{ question.content}}
 </div>
+<h5>{{ question.answer_set.count }}개의 답변이 있습니다.</h5>
+<div>
+    <ul>
+        {% for answer in question.answer_set.all %} {# 질문과 연결된 모든 답변 #}
+            <li>{{answer.content}}</li>
+        {% endfor %}
+    </ul>
+</div>
+<form action="{% url 'pybo:answer_create' question.id %}" method ="post">
+
+    {% csrf_token %} {# It must be located below the form tag. #}
+    {% comment %}
+        CsrfViewMiddleware is required, 
+        but since this middleware is added by default to the MIDDLEWARE item in settings.py, 
+        no separate configuration is needed.
+    {% endcomment %}
+
+    <textarea name="content" id="content" rows="15"></textarea>
+    <input type="submit" value="답변등록">
+</form>
